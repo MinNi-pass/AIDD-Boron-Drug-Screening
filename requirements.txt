@@ -1,0 +1,12 @@
+numpy
+pyyaml
+rdkit-pypi
+openmm
+deepchem
+torch
+scikit-learn
+pandas
+matplotlib
+seaborn
+jupyter
+openpyxl

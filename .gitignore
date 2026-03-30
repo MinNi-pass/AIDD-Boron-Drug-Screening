@@ -1,0 +1,74 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Packaging / build
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Test / cache / coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Model artifacts
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+
+# Chemistry / docking artifacts
+*.sdf
+*.mol2
+*.pdb
+*.pdbqt
+*.dcd
+*.xtc
+*.trr
+
+# Large data folders (keep folder structure)
+00_Data/raw/*
+00_Data/interim/*
+00_Data/processed/*
+00_Data/external/*
+!00_Data/raw/.gitkeep
+!00_Data/interim/.gitkeep
+!00_Data/processed/.gitkeep
+!00_Data/external/.gitkeep
+
+# Generated reports
+08_Reports/weekly/*
+08_Reports/milestones/*
+08_Reports/final/*
+!08_Reports/weekly/.gitkeep
+!08_Reports/milestones/.gitkeep
+!08_Reports/final/.gitkeep

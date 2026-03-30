@@ -1,0 +1,40 @@
+project:
+  name: AIDD Boron Drug Screening
+  version: 0.1.0
+  language: zh-CN
+
+target:
+  primary: 20S_Proteasome
+
+thresholds:
+  ai_score_min: 0.7
+  docking_score_max: -8.0
+  boron_content_min_percent: 5.0
+
+bnct_standard:
+  tumor_boron_min_ug_per_g: 30
+
+paths:
+  data_root: ./00_Data
+  ai_models_root: ./01_AI_Models
+  integrations_root: ./02_Integrations
+  boron_analysis_root: ./03_Boron_Analysis
+  screening_pipeline_root: ./04_Screening_Pipeline
+  visualization_root: ./05_Visualization
+  experiment_records_root: ./06_Experiment_Records
+  docs_root: ./07_Docs
+  reports_root: ./08_Reports
+
+modules:
+  data:
+    raw_dir: ./00_Data/raw
+    interim_dir: ./00_Data/interim
+    processed_dir: ./00_Data/processed
+    external_dir: ./00_Data/external
+  ai_models:
+    training_dir: ./01_AI_Models/training
+    inference_dir: ./01_AI_Models/inference
+    checkpoints_dir: ./01_AI_Models/checkpoints
+    experiments_dir: ./01_AI_Models/experiments
+  logs:
+    run_log_dir: ./06_Experiment_Records/logs

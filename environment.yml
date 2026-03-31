@@ -1,0 +1,25 @@
+﻿name: aidd-boron
+channels:
+  - conda-forge
+  - pytorch
+dependencies:
+  - python=3.10
+  - rdkit>=2023.9
+  - openmm>=8.0
+  - pymol-open-source>=2.5
+  - pytorch>=2.0
+  - torchvision
+  - jupyterlab
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - matplotlib
+  - seaborn
+  - biopython
+  - pip
+  - pip:
+    - torch-geometric
+    - deepchem>=2.7
+    - meeko
+    - molvs

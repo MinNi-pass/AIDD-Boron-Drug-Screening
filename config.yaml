@@ -1,4 +1,4 @@
-project:
+﻿project:
   name: AIDD Boron Drug Screening
   version: 0.1.0
   language: zh-CN
@@ -17,7 +17,7 @@ bnct_standard:
 paths:
   data_root: ./00_Data
   ai_models_root: ./01_AI_Models
-  integrations_root: ./02_Integrations
+  docking_root: ./02_Docking
   boron_analysis_root: ./03_Boron_Analysis
   screening_pipeline_root: ./04_Screening_Pipeline
   visualization_root: ./05_Visualization
@@ -38,3 +38,18 @@ modules:
     experiments_dir: ./01_AI_Models/experiments
   logs:
     run_log_dir: ./06_Experiment_Records/logs
+
+training:
+  target_column: activity_value
+  epochs: 50
+  batch_size: 32
+  learning_rate: 0.001
+  seed: 42
+
+docking:
+  engine: auto
+  receptor: ./02_Docking/input/receptor.pdbqt
+  ligand_dir: ./02_Docking/input/ligands
+  center: [0.0, 0.0, 0.0]
+  size: [20.0, 20.0, 20.0]
+  top_k: 100

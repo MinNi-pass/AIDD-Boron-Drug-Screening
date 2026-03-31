@@ -72,3 +72,18 @@ logs/
 !08_Reports/weekly/.gitkeep
 !08_Reports/milestones/.gitkeep
 !08_Reports/final/.gitkeep
+# Added by structure refactor
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+checkpoints/*.pth
+checkpoints/*.pkl
+*.log
+data/raw/*.xml
+data/processed/*.parquet
+data/processed/*.npy
+02_Docking/results/*.pdbqt
+02_Docking/results/*.sdf
+05_Visualization/figures/*.png
+05_Visualization/figures/*.pdf

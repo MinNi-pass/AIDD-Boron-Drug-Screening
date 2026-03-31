@@ -4,6 +4,7 @@ rdkit-pypi
 openmm
 deepchem
 torch
+torch-geometric
 scikit-learn
 pandas
 matplotlib

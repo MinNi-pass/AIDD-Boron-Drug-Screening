@@ -18,6 +18,7 @@ import importlib.util
 import json
 import logging
 import shutil
+import sys
 import time
 from datetime import datetime
 from pathlib import Path
@@ -25,6 +26,15 @@ from typing import Any
 
 import pandas as pd
 import yaml
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+SRC_ROOT = PROJECT_ROOT / "src"
+
+# Keep local project modules importable when this entrypoint is run directly.
+for import_root in (PROJECT_ROOT, SRC_ROOT):
+    import_root_str = str(import_root)
+    if import_root_str not in sys.path:
+        sys.path.insert(0, import_root_str)
 
 from boron_analyzer import analyze_frame
 from docking_batch import batch_dock, find_tool

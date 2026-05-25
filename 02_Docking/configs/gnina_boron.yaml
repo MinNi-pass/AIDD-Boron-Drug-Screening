@@ -1,0 +1,41 @@
+﻿gnina:
+  executable: "gnina"
+  receptor: "02_Docking/input/receptor/3W32.pdb"
+  ligand_dir: "02_Docking/input/ligands"
+  output_dir: "02_Docking/results/sdf"
+  log_dir: "02_Docking/results/logs"
+  csv_dir: "02_Docking/results/csv"
+
+  cnn_scoring: "rescore"
+  scoring: "vina"
+  exhaustiveness: 16
+  num_modes: 9
+  cpu: 8
+  addH: false
+
+  box_mode: "center_size"
+  autobox_ligand: ""
+  center: [0.0, 0.0, 0.0]
+  size: [20.0, 20.0, 20.0]
+
+  use_custom_atoms: false
+  custom_atoms_file: ""
+
+boron_policy:
+  allow_boron: true
+  prefer_cnn_score: true
+  keep_empirical_score_for_reference: true
+  warning_fields:
+    boron_ligand: "boron_ligand"
+    possible_ood_risk: "possible_ood_risk"
+
+ranking:
+  primary_score: "cnn_score"
+  secondary_score: "cnn_affinity"
+  tertiary_score: "minimized_affinity"
+  lower_is_better_for_tertiary: true
+
+merge:
+  docking_results_csv: "02_Docking/results/csv/docking_results.csv"
+  final_ranked_csv: "02_Docking/results/csv/final_ranked_candidates.csv"
+  boron_report_json: "03_Boron_Analysis/reports/boron_safety_report.json"

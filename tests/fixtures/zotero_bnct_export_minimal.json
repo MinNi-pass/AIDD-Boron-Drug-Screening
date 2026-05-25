@@ -1,0 +1,38 @@
+[
+  {
+    "itemType": "journalArticle",
+    "key": "PAPER123",
+    "title": "Boron-rich BNCT conjugates for glioma",
+    "date": "2026-03-01",
+    "publicationTitle": "Journal of BNCT Studies",
+    "DOI": "10.1000/bnct.2026.1",
+    "url": "https://example.org/bnct-paper",
+    "creators": [
+      {
+        "creatorType": "author",
+        "firstName": "Ada",
+        "lastName": "Lovelace"
+      },
+      {
+        "creatorType": "author",
+        "firstName": "Grace",
+        "lastName": "Hopper"
+      }
+    ],
+    "tags": [
+      {
+        "tag": "BNCT"
+      },
+      {
+        "tag": "boron-drug"
+      }
+    ],
+    "notes": [
+      {
+        "itemType": "note",
+        "key": "NOTE123",
+        "note": "<h1>BNCT Note</h1><pre>AIDD_STRUCTURED_JSON_START\n{\n  \"schema_version\": \"1.0\",\n  \"extraction_status\": \"ai_extracted_review_needed\",\n  \"paper\": {\n    \"title\": \"Boron-rich BNCT conjugates for glioma\",\n    \"year\": \"2026\",\n    \"journal\": \"Journal of BNCT Studies\",\n    \"doi\": \"10.1000/bnct.2026.1\",\n    \"url\": \"https://example.org/bnct-paper\",\n    \"authors\": [\"Ada Lovelace\", \"Grace Hopper\"],\n    \"zotero_item_key\": \"PAPER123\",\n    \"tags\": [\"BNCT\", \"boron-drug\"],\n    \"retrieval_date\": \"2026-04-18\"\n  },\n  \"compounds\": [\n    {\n      \"compound_name\": \"BPA analogue A\",\n      \"compound_aliases\": [\"BA-A\"],\n      \"compound_role\": \"lead\",\n      \"smiles_raw\": \"OB(O)c1ccccc1\",\n      \"inchi\": \"\",\n      \"inchikey\": \"\",\n      \"formula\": \"\",\n      \"molecular_weight_reported\": 121.93,\n      \"charge_reported\": 0,\n      \"boron_chemotype\": \"boronic_acid\",\n      \"boron_count_reported\": 1,\n      \"boron_fraction_wt_reported\": 8.7,\n      \"delivery_modality\": \"small_molecule\",\n      \"target_name\": \"LAT1\",\n      \"species\": \"human\",\n      \"cell_line\": \"U87\",\n      \"tumor_model\": \"glioma xenograft\",\n      \"subcellular_targeting\": \"cytosol\",\n      \"tn_ratio\": \"3.5\",\n      \"boron_uptake_value\": 22.4,\n      \"boron_uptake_unit\": \"ug/g\",\n      \"efficacy_summary\": \"Improved tumor control after neutron irradiation.\",\n      \"toxicity_summary\": \"No major weight loss observed.\",\n      \"dataset_candidate\": \"yes\",\n      \"docking_candidate\": \"yes\",\n      \"priority\": \"high\",\n      \"evidence_note\": \"Lead compound with explicit uptake and in vivo efficacy.\",\n      \"synthesis_records\": [\n        {\n          \"step_index\": 1,\n          \"product_name\": \"Intermediate 1\",\n          \"product_smiles\": \"Brc1ccccc1\",\n          \"starting_materials\": [\"bromobenzene\"],\n          \"reagents\": [\"n-BuLi\", \"B(OMe)3\"],\n          \"catalysts\": [],\n          \"solvents\": [\"THF\"],\n          \"temperature\": \"-78 C\",\n          \"time\": \"2 h\",\n          \"yield_percent\": 65,\n          \"purification\": \"column chromatography\",\n          \"evidence_note\": \"Lithiation-borylation step.\"\n        },\n        {\n          \"step_index\": 2,\n          \"product_name\": \"BPA analogue A\",\n          \"product_smiles\": \"OB(O)c1ccccc1\",\n          \"starting_materials\": [\"Intermediate 1\"],\n          \"reagents\": [\"H2O\"],\n          \"catalysts\": [],\n          \"solvents\": [\"MeOH\"],\n          \"temperature\": \"room temperature\",\n          \"time\": \"1 h\",\n          \"yield_percent\": 81,\n          \"purification\": \"recrystallization\",\n          \"evidence_note\": \"Hydrolysis to boronic acid.\"\n        }\n      ]\n    },\n    {\n      \"compound_name\": \"Broken boron entry\",\n      \"compound_aliases\": [],\n      \"compound_role\": \"supporting\",\n      \"smiles_raw\": \"not_a_smiles\",\n      \"inchi\": \"\",\n      \"inchikey\": \"\",\n      \"formula\": \"\",\n      \"molecular_weight_reported\": null,\n      \"charge_reported\": null,\n      \"boron_chemotype\": \"unknown\",\n      \"boron_count_reported\": null,\n      \"boron_fraction_wt_reported\": null,\n      \"delivery_modality\": \"small_molecule\",\n      \"target_name\": \"LAT1\",\n      \"species\": \"human\",\n      \"cell_line\": \"U251\",\n      \"tumor_model\": \"\",\n      \"subcellular_targeting\": \"\",\n      \"tn_ratio\": \"\",\n      \"boron_uptake_value\": null,\n      \"boron_uptake_unit\": \"\",\n      \"efficacy_summary\": \"Mentioned without structure validation.\",\n      \"toxicity_summary\": \"\",\n      \"dataset_candidate\": \"no\",\n      \"docking_candidate\": \"no\",\n      \"priority\": \"low\",\n      \"evidence_note\": \"Name reported but structure string is malformed.\",\n      \"synthesis_records\": []\n    }\n  ]\n}\nAIDD_STRUCTURED_JSON_END</pre>"
+      }
+    ]
+  }
+]

@@ -1,7 +1,12 @@
-﻿project:
+﻿skills:
+  root_dir: ./Skills
+
+project:
   name: AIDD Boron Drug Screening
-  version: 0.1.0
+  version: 0.2.0
   language: zh-CN
+  random_seed: 42
+  log_level: INFO
 
 target:
   primary: 20S_Proteasome
@@ -14,6 +19,9 @@ thresholds:
 bnct_standard:
   tumor_boron_min_ug_per_g: 30
 
+# ======================
+# 路径（保留你原结构）
+# ======================
 paths:
   data_root: ./00_Data
   ai_models_root: ./01_AI_Models
@@ -24,32 +32,156 @@ paths:
   experiment_records_root: ./06_Experiment_Records
   docs_root: ./07_Docs
   reports_root: ./08_Reports
+  ppt_root: ./09_PPT
+  target_screening_root: ./00_Data/target_screening
 
+  logs_dir: ./logs
+  pipeline_output_root: ./08_Reports/pipeline_runs
+
+# ======================
+# 输入输出（新增）
+# ======================
+input:
+  default_input_file: ./00_Data/raw/library.sdf
+  input_format: sdf
+  allowed_input_formats:
+    - sdf
+    - csv
+
+output:
+  default_run_name: run_001
+  overwrite: false
+  save_intermediate: true
+  write_timestamped_outputs: true
+
+# ======================
+# pipeline控制（核心新增）
+# ======================
+pipeline:
+  valid_steps:
+    - all
+    - preprocess
+    - filter
+    - train
+    - dock
+    - analyze
+  default_step: all
+  resume_enabled: true
+  state_file: ./logs/pipeline_state.json
+
+# ======================
+# 模块路径（保留）
+# ======================
 modules:
   data:
     raw_dir: ./00_Data/raw
     interim_dir: ./00_Data/interim
     processed_dir: ./00_Data/processed
     external_dir: ./00_Data/external
+
+  target_screening:
+    raw:
+      tcga_expression_dir: ./00_Data/target_screening/raw/tcga_expression
+      tcga_clinical_dir: ./00_Data/target_screening/raw/tcga_clinical
+      external_target_lists_dir: ./00_Data/target_screening/raw/external_target_lists
+      literature_exports_dir: ./00_Data/target_screening/raw/literature_exports
+      metadata_dir: ./00_Data/target_screening/raw/metadata
+
+    processed:
+      cleaned_expression_dir: ./00_Data/target_screening/processed/cleaned_expression
+      cleaned_clinical_dir: ./00_Data/target_screening/processed/cleaned_clinical
+      merged_tables_dir: ./00_Data/target_screening/processed/merged_tables
+      filtered_targets_dir: ./00_Data/target_screening/processed/filtered_targets
+      qc_reports_dir: ./00_Data/target_screening/processed/qc_reports
+
+    final_candidates:
+      tables_dir: ./00_Data/target_screening/final_candidates/tables
+      summaries_dir: ./00_Data/target_screening/final_candidates/summaries
+      exports_for_validation_dir: ./00_Data/target_screening/final_candidates/exports_for_validation
+
   ai_models:
     training_dir: ./01_AI_Models/training
     inference_dir: ./01_AI_Models/inference
     checkpoints_dir: ./01_AI_Models/checkpoints
     experiments_dir: ./01_AI_Models/experiments
+
   logs:
     run_log_dir: ./06_Experiment_Records/logs
 
+# ======================
+# preprocess（新增）
+# ======================
+preprocess:
+  output_file: preprocessed_dataset.csv
+  sanitize_molecules: true
+  standardize_smiles: true
+  generate_inchi: true
+  generate_inchikey: true
+  compute_basic_descriptors: true
+  keep_failed_records: true
+
+# ======================
+# filtering（新增）
+# ======================
+filtering:
+  output_file: cleaned_dataset.csv
+  require_boron: true
+  min_boron_count: 1
+  min_boron_fraction_wt: 0.05
+
+# ======================
+# training（增强）
+# ======================
 training:
+  enabled: true
+  task_type: regression        # ⚠️ 需确认是否合理
   target_column: activity_value
+
+  split_strategy: scaffold
+  train_fraction: 0.8
+  valid_fraction: 0.1
+  test_fraction: 0.1
+
+  model_type: baseline_gnn
   epochs: 50
   batch_size: 32
   learning_rate: 0.001
   seed: 42
 
+# ======================
+# docking（修正）
+# ======================
 docking:
-  engine: auto
-  receptor: ./02_Docking/input/receptor.pdbqt
+  enabled: true
+  backend: gnina              # 替换 engine: auto
+  allow_vina_fallback: true
+
+  gnina_config: ./02_Docking/configs/gnina_boron.yaml
+  prefer_cnn_scoring: true
+  mark_boron_ood_risk: true
+
+  receptor: ./02_Docking/input/receptor/3W32.pdb   # ⚠️ 注意格式
   ligand_dir: ./02_Docking/input/ligands
+
   center: [0.0, 0.0, 0.0]
   size: [20.0, 20.0, 20.0]
   top_k: 100
+
+# ======================
+# analysis（新增）
+# ======================
+analysis:
+  enabled: true
+  input_table: cleaned_dataset.csv
+  output_json: ./03_Boron_Analysis/reports/boron_safety_report.json
+  include_boron_fraction: true
+  include_bbb_heuristic: true
+  include_ood_risk: true
+
+# ======================
+# reporting（新增）
+# ======================
+reporting:
+  save_run_metadata: true
+  save_config_copy: true
+  save_environment_snapshot: true

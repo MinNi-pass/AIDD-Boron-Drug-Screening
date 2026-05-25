@@ -1,0 +1,15 @@
+﻿C:\Users\SYM\Desktop\2026AIDD\1 靶点筛选\tcga_RSEM_gene_tpm.gz -> F:\Codex\AIDD-Boron-Drug-Screening\00_Data\target_screening\raw\tcga_expression
+C:\Users\SYM\Desktop\2026AIDD\1 靶点筛选\TCGA.BRCA.sampleMap_BRCA_clinicalMatrix -> F:\Codex\AIDD-Boron-Drug-Screening\00_Data\target_screening\raw\tcga_clinical
+C:\Users\SYM\Desktop\2026AIDD\1 靶点筛选\TNBC_Target_Validation_Integrated.csv -> F:\Codex\AIDD-Boron-Drug-Screening\00_Data\target_screening\processed\merged_tables
+C:\Users\SYM\Desktop\2026AIDD\1 靶点筛选\extract_tnbc_targets.py -> F:\Codex\AIDD-Boron-Drug-Screening\04_Screening_Pipeline\target_screening\scripts
+C:\Users\SYM\Desktop\2026AIDD\1 靶点筛选\EGFR_boxplot_TsdeM.pdf -> F:\Codex\AIDD-Boron-Drug-Screening\05_Visualization\target_screening\boxplots\EGFR
+C:\Users\SYM\Desktop\2026AIDD\1 靶点筛选\EGFR_boxplot_y3leQ.pdf -> F:\Codex\AIDD-Boron-Drug-Screening\05_Visualization\target_screening\boxplots\EGFR
+C:\Users\SYM\Desktop\2026AIDD\1 靶点筛选\FOLR1_boxplot_m2ycH.pdf -> F:\Codex\AIDD-Boron-Drug-Screening\05_Visualization\target_screening\boxplots\FOLR1
+C:\Users\SYM\Desktop\2026AIDD\1 靶点筛选\FOLR1_boxplot_pz692.pdf -> F:\Codex\AIDD-Boron-Drug-Screening\05_Visualization\target_screening\boxplots\FOLR1
+C:\Users\SYM\Desktop\2026AIDD\1 靶点筛选\SLC7A5_boxplot_L2x70.pdf -> F:\Codex\AIDD-Boron-Drug-Screening\05_Visualization\target_screening\boxplots\SLC7A5
+C:\Users\SYM\Desktop\2026AIDD\1 靶点筛选\SLC7A5_boxplot_McLgJ.pdf -> F:\Codex\AIDD-Boron-Drug-Screening\05_Visualization\target_screening\boxplots\SLC7A5
+C:\Users\SYM\Desktop\2026AIDD\汇报PPT\AIDD硼药筛选进展汇报260202.pptx -> F:\Codex\AIDD-Boron-Drug-Screening\09_PPT\target_screening
+C:\Users\SYM\Desktop\2026AIDD\汇报PPT\基于AIDD流程的硼药筛选复现研究 - 副本.pptx -> F:\Codex\AIDD-Boron-Drug-Screening\09_PPT\target_screening
+C:\Users\SYM\Desktop\2026AIDD\汇报PPT\基于CADD-AIDD含硼小分子筛选-初步进展汇报(1).pptx -> F:\Codex\AIDD-Boron-Drug-Screening\09_PPT\target_screening
+C:\Users\SYM\Desktop\2026AIDD\python create_aidd_zip.py -> F:\Codex\AIDD-Boron-Drug-Screening\scripts\create_aidd_zip.py
+C:\Users\SYM\Desktop\2026AIDD\AGENTS.md -> F:\Codex\AIDD-Boron-Drug-Screening\99_Archive\legacy_outputs\2026AIDD_AGENTS.md

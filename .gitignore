@@ -7,6 +7,7 @@ __pycache__/
 
 # Virtual environments
 .venv/
+.venv-wsl/
 venv/
 env/
 ENV/
@@ -20,6 +21,9 @@ pip-wheel-metadata/
 
 # Test / cache / coverage
 .pytest_cache/
+tests/_tmp/
+tmp/
+pytest-cache-files-*/
 .mypy_cache/
 .ruff_cache/
 .coverage
@@ -34,6 +38,7 @@ htmlcov/
 .idea/
 .DS_Store
 Thumbs.db
+python
 
 # Logs
 *.log
@@ -60,10 +65,16 @@ logs/
 00_Data/interim/*
 00_Data/processed/*
 00_Data/external/*
+00_Data/target_screening/raw/*
+00_Data/target_screening/processed/*
+00_Data/target_screening/final_candidates/*
 !00_Data/raw/.gitkeep
 !00_Data/interim/.gitkeep
 !00_Data/processed/.gitkeep
 !00_Data/external/.gitkeep
+!00_Data/target_screening/raw/.gitkeep
+!00_Data/target_screening/processed/.gitkeep
+!00_Data/target_screening/final_candidates/.gitkeep
 
 # Generated reports
 08_Reports/weekly/*
@@ -87,3 +98,22 @@ data/processed/*.npy
 02_Docking/results/*.sdf
 05_Visualization/figures/*.png
 05_Visualization/figures/*.pdf
+
+# Local skill bundles and generated audits
+Skills/
+audit/
+
+# Presentation and generated visual artifacts
+09_PPT/**/*.pptx
+09_PPT/**/*.png
+05_Visualization/**/*.png
+05_Visualization/**/*.pdf
+
+# Reproduction raw data and generated outputs
+10_Reproductions/**/data/raw/*
+10_Reproductions/**/data/interim/*
+10_Reproductions/**/docking/**/outputs/*
+10_Reproductions/**/docs/figures/*
+!10_Reproductions/**/data/raw/**/.gitkeep
+!10_Reproductions/**/data/interim/**/.gitkeep
+!10_Reproductions/**/docking/**/outputs/**/.gitkeep

@@ -1,0 +1,4 @@
+﻿MISSING: C:\Users\SYM\Desktop\2026AIDD\1 靶点筛选\Untitled-1.txt
+MISSING: C:\Users\SYM\Desktop\2026AIDD\1 靶点筛选\Untitled-2.js
+SKIP_DUPLICATE_DB: C:\Users\SYM\Desktop\2026AIDD\Database\drugbank_all_full_database.xml.zip
+SKIP_DUPLICATE_DB: C:\Users\SYM\Desktop\2026AIDD\Database\drugbank_all_full_database.xml\full database.xml
